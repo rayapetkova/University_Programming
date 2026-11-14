@@ -1,23 +1,31 @@
 public abstract class Account implements BankOperator {
-    public double money;
+    private double money;
 
     public Account(double money) {
         this.money = money;
     }
 
-    public abstract double balance();
+    public double getMoney() {
+        return money;
+    }
+
+    public void setMoney(double money) {
+        this.money = money;
+    }
+
+    public abstract double calculateBalance();
 
     @Override
-    public void addMoney(double amount) {
-        money += amount;
+    public void addMoney(double newMoney) {
+        money += newMoney;
     }
 
     @Override
-    public void getMoney(double amount) throws ShortFundsException {
-        if (amount > money) {
-            throw new ShortFundsException();
+    public void removeMoney(double newMoney) throws ShortFundsException {
+        if (newMoney > money) {
+            throw new ShortFundsException("No enough money.");
         }
 
-        money -= amount;
+        money -= newMoney;
     }
 }

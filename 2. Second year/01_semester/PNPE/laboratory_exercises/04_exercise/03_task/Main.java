@@ -1,19 +1,30 @@
 public class Main {
-    public static void main (String[] args) {
+    public static void main(String[] args) {
         OrdinaryAccount ordinaryAccount = new OrdinaryAccount(1000);
-        SpecialAccount specialAccount = new SpecialAccount(2000);
+        SpecialAccount specialAccount = new SpecialAccount(500);
 
-        ordinaryAccount.addMoney(200);
-        specialAccount.addMoney(500);
+        ordinaryAccount.addMoney(500);
+        specialAccount.addMoney(300);
+
+        System.out.printf("Ordinary account money: %.2f%n", ordinaryAccount.getMoney());
+        System.out.printf("Special account money: %.2f%n", specialAccount.getMoney());
 
         try {
-            ordinaryAccount.getMoney(3000);
-            specialAccount.getMoney(300);
+            ordinaryAccount.removeMoney(200);
+            specialAccount.removeMoney(100);
+
+            System.out.println("Money withdrawn successfully.");
         } catch (ShortFundsException e) {
-            System.out.println(e.getMessage());
+            System.out.printf("Error: %s%n", e.getMessage());
         }
 
-        System.out.println("Ordinary account balance: " + ordinaryAccount.balance());
-        System.out.println("Special account balance: " + specialAccount.balance());
+        try {
+            ordinaryAccount.removeMoney(5000);
+        } catch (ShortFundsException e) {
+            System.out.printf("Error: %s%n", e.getMessage());
+        }
+
+        System.out.printf("Ordinary account balance: %.2f%n", ordinaryAccount.calculateBalance());
+        System.out.printf("Special account balance: %.2f%n", specialAccount.calculateBalance());
     }
 }

@@ -1,5 +1,4 @@
 public interface BankOperator {
-    void addMoney(double money);
-
-    void getMoney(double money) throws ShortFundsException;
+    void addMoney(double newMoney);
+    void removeMoney(double newMoney) throws ShortFundsException;
 }
