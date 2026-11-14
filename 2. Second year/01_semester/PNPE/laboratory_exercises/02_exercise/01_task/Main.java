@@ -6,7 +6,7 @@ public class Main {
         sasha.setName("Sasha");
         sasha.setAge(20);
 
-        System.out.printf("Name: %s, Age: %d", bobi.getName(), bobi.getAge());
+        System.out.printf("Name: %s, Age: %d%n", bobi.getName(), bobi.getAge());
         System.out.printf("Name: %s, Age: %d", sasha.getName(), sasha.getAge());
     }
 }
