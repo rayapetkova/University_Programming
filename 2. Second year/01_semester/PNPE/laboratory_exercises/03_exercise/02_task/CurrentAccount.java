@@ -4,7 +4,7 @@ public class CurrentAccount extends BankAccount {
     }
 
     @Override
-    public double balance() {
-        return money + 0.01 * 0.5;
+    public double calculateBalance(int period, double interest) {
+        return getMoney() + (interest * period) * 2;
     }
 }

@@ -1,17 +1,25 @@
 public abstract class BankAccount {
-    public double money;
+    private double money;
 
     public BankAccount(double money) {
         this.money = money;
     }
 
-    public abstract double balance();
+    public double getMoney() {
+        return money;
+    }
 
-    public void addToMoney(double newMoney) {
+    public void setMoney(double money) {
+        this.money = money;
+    }
+
+    public abstract double calculateBalance(int period, double interest);
+
+    public void addMoney(double newMoney) {
         money += newMoney;
     }
 
-    public void removeFromMoney(double newMoney) {
+    public void removeMoney(double newMoney) {
         money -= newMoney;
     }
 }

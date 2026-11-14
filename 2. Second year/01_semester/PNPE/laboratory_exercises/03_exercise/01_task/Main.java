@@ -3,7 +3,7 @@ public class Main {
         Player[] players = {new FootballPlayer(), new ChessPlayer()};
 
         for (Player player : players) {
-            System.out.println(player.play());
+            player.play();
         }
     }
 }

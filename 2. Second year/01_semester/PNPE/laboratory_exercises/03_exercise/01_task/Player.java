@@ -1,3 +1,3 @@
 public interface Player {
-    public String play();
+    public void play();
 }

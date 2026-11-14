@@ -1,15 +1,13 @@
 public class Main {
-    public static void main (String[] args) {
-        double money = 1000;
+    public static void main(String[] args) {
+        SavingsAccount savingsAccount = new SavingsAccount(1000);
+        CurrentAccount currentAccount = new CurrentAccount(3000);
 
-        SavingsAccount savingsAccount = new SavingsAccount(money);
-        CurrentAccount currentAccount = new CurrentAccount(money);
+        savingsAccount.addMoney(1000);
+        currentAccount.addMoney(500);
+        currentAccount.removeMoney(200);
 
-        savingsAccount.addToMoney(1000);
-        System.out.println(savingsAccount.balance());
-
-        currentAccount.addToMoney(500);
-        currentAccount.removeFromMoney(200);
-        System.out.println(currentAccount.balance());
+        System.out.printf("Savings account balance: %.2f", savingsAccount.calculateBalance(12, 3));
+        System.out.printf("Current account balance: %.2f", currentAccount.calculateBalance(6, 1));
     }
 }
