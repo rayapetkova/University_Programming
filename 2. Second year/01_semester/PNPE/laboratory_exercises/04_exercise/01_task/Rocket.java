@@ -6,11 +6,11 @@ public class Rocket implements Vehicle {
     }
 
     @Override
-    public String transport() throws InvalidSendingToSpace {
-        if (this.name.equals("Rocket1")) {
-            throw new InvalidSendingToSpace();
+    public void transport() throws InvalidSendingToSpace {
+        if (name.equals("Damaged Rocket")) {
+            throw new InvalidSendingToSpace("The rocket is damaged.");
         }
 
-        return "Sending to space...";
+        System.out.println("Sending to space...");
     }
 }

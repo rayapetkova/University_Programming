@@ -1,3 +1,3 @@
 public interface Vehicle {
-    public String transport() throws InvalidSendingToSpace;
+    void transport() throws InvalidSendingToSpace;
 }

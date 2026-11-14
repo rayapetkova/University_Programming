@@ -1,6 +1,6 @@
 public class Main {
     public static void main (String[] args) {
-        Rocket[] rockets = {new Rocket("Rocket1"), new Rocket("Rocket2"), new Rocket("Rocket3")};
+        Rocket[] rockets = {new Rocket("Rocket1"), new Rocket("Damaged Rocket"), new Rocket("Rocket3")};
 
         for (Rocket rocket : rockets) {
             try {
@@ -9,9 +9,5 @@ public class Main {
                 System.out.println(e.getMessage());
             }
         }
-
     }
 }
-
-
-
