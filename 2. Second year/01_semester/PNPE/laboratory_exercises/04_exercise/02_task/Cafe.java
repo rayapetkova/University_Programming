@@ -4,15 +4,15 @@ public class Cafe implements Shop {
     public ArrayList<Coffee> coffees;
     public ArrayList<Tea> teas;
 
-    public Cafe(ArrayList<Coffee> coffees, ArrayList<Tea> teas) {
-        this.coffees = coffees;
-        this.teas = teas;
+    public Cafe() {
+        coffees = new ArrayList<>();
+        teas = new ArrayList<>();
     }
 
     @Override
     public void addProduct(Product product) throws InvalidProductException {
         if (product.price < 0 || product.count < 0) {
-            throw new InvalidProductException();
+            throw new InvalidProductException("Invalid price or count");
         }
 
         if (product instanceof Coffee) {
@@ -26,35 +26,37 @@ public class Cafe implements Shop {
     public void sellProduct(Product product) throws InvalidProductCountException {
         for (Coffee coffee : coffees) {
             if (coffee.name.equals(product.name)) {
-                if (coffee.count < 0) {
-                    throw new InvalidProductCountException();
+                if (coffee.count >= 1) {
+                    coffee.count--;
+                } else {
+                    throw new InvalidProductCountException("No more count.");
                 }
-
-                coffees.remove(coffee);
-                coffee.count--;
             }
         }
 
         for (Tea tea : teas) {
             if (tea.name.equals(product.name)) {
-                if (tea.count < 0) {
-                    throw new InvalidProductCountException();
+                if (tea.count >= 1) {
+                    tea.count--;
+                } else {
+                    throw new InvalidProductCountException("No more count.");
                 }
-
-                coffees.remove(tea);
-                tea.count--;
             }
         }
     }
 
     @Override
     public void printProducts() {
+        System.out.printf("Coffees: %n");
+
         for (Coffee coffee : coffees) {
-            System.out.println(coffee.name + " - " + coffee.count + "pcs.");
+            System.out.printf("%s (price: %.2f, count: %d)", coffee.name, coffee.price, coffee.count);
         }
 
-        for (Tea tea : teas) {
-            System.out.println(tea.name + " - " + tea.count + "pcs.");
+        System.out.printf("Teas: %n");
+
+        for (Tea tea: teas) {
+            System.out.printf("%s (price: %.2f, count: %d)", tea.name, tea.price, tea.count);
         }
     }
 }
