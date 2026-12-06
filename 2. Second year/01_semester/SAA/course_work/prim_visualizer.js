@@ -50,7 +50,6 @@ function addEdgesToPQ(nodeId) {
 function stepLoop() {
     if (visited.size >= graph.nodes.length || pq.length === 0) {
         draw();
-        // Пауза от 2.5 секунди след края и автоматичен рестарт
         setTimeout(resetAndStart, 2500);
         return;
     }
